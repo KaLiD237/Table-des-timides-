@@ -1,0 +1,41 @@
+const { Client, LocalAuth } = require('whatsapp-web.js');
+const qrcode = require('qrcode-terminal');
+
+const client = new Client({
+    authStrategy: new LocalAuth(),
+    puppeteer: {
+        args: ['--no-sandbox', '--disable-setuid-sandbox']
+    }
+});
+
+client.on('qr', (qr) => {
+    qrcode.generate(qr, { small: true });
+    console.log('Scanne ce QR code vite !');
+});
+
+client.on('ready', () => {
+    console.log('Bot Table des Timides est en ligne !');
+});
+
+client.on('message', async (msg) => {
+    const text = msg.body.toLowerCase().trim();
+    const chat = await msg.getChat();
+
+    if (text === '!menu' || text === 'menu') {
+        msg.reply(`*Bienvenue à la Table des Timides* 🤫🤍\n\nTape :\n*!profil* - pour créer ton profil\n*!match* - pour trouver quelqu'un\n*!aide* - pour voir les commandes`);
+    }
+
+    if (text === '!profil') {
+        msg.reply(`Pour ton profil, envoie :\nNom, Age, Ville, Ce que tu cherches\nExemple : Přınče HåKım🧢🧸, 12, Douala, Amitié`);
+    }
+
+    if (text === '!match') {
+        msg.reply(`On cherche quelqu'un pour toi... Patiente un peu, un timide comme toi va te parler 🤫`);
+    }
+
+    if (text === '!aide') {
+        msg.reply(`*Commandes :*\n!menu\n!profil\n!match\n!aide`);
+    }
+});
+
+client.initialize();

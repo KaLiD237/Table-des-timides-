@@ -1,8 +1,0 @@
-{
-  "name": "table-des-timides",
-  "main": "bot.js",
-  "dependencies": {
-    "whatsapp-web.js": "^1.26.0",
-    "qrcode-terminal": "^0.12.0"
-  }
-}
